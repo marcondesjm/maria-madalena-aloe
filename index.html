@@ -144,18 +144,25 @@
   }
   .hero .quem b{font-family:"Marcellus",serif;font-weight:400;font-size:1.14rem;color:#fff}
 
-  /* ---------- faixa ---------- */
-  .faixa{background:var(--verde-900);color:var(--creme);overflow:hidden}
+  /* ---------- faixa (letreiro contínuo) ---------- */
+  .faixa{background:var(--verde-900);color:var(--creme);overflow:hidden;max-width:100%}
   .faixa .trilho{
     display:flex;gap:0;width:max-content;padding:15px 0;
-    animation:desliza 30s linear infinite;
+    animation:desliza 60s linear infinite;
+    will-change:transform;
   }
+  /* dois grupos idênticos: ao deslocar -50%, o segundo ocupa
+     exatamente o lugar do primeiro e o loop recomeça sem salto */
+  .faixa .grupo{display:flex;flex:0 0 auto}
+  .faixa:hover .trilho,
+  .faixa:active .trilho,
+  .faixa:focus-within .trilho{animation-play-state:paused}
   .faixa span{
     display:inline-flex;align-items:center;gap:26px;padding-right:26px;
     font-family:"Marcellus",serif;font-size:1rem;letter-spacing:.06em;white-space:nowrap;
   }
   .faixa span::after{content:"✦";color:var(--dourado);font-size:.8rem}
-  @keyframes desliza{to{transform:translateX(-50%)}}
+  @keyframes desliza{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   /* ---------- seções ---------- */
   section{padding:84px 0}
@@ -509,7 +516,16 @@
   <!-- FAIXA -->
   <div class="faixa" aria-hidden="true">
     <div class="trilho" id="trilho">
-      <span>Bebidas</span><span>Beleza</span><span>Cuidados pessoais</span><span>Packs</span><span>Nutrição</span><span>Aloe vera</span><span>Rotina diária</span><span>Atendimento pessoal</span>
+      <div class="grupo">
+        <span>Bebidas</span><span>Beleza</span><span>Cuidados pessoais</span><span>Packs</span><span>Nutrição</span><span>Aloe vera</span><span>Rotina diária</span><span>Atendimento pessoal</span>
+        <span>Bebidas</span><span>Beleza</span><span>Cuidados pessoais</span><span>Packs</span><span>Nutrição</span><span>Aloe vera</span><span>Rotina diária</span><span>Atendimento pessoal</span>
+        <span>Bebidas</span><span>Beleza</span><span>Cuidados pessoais</span><span>Packs</span><span>Nutrição</span><span>Aloe vera</span><span>Rotina diária</span><span>Atendimento pessoal</span>
+      </div>
+      <div class="grupo">
+        <span>Bebidas</span><span>Beleza</span><span>Cuidados pessoais</span><span>Packs</span><span>Nutrição</span><span>Aloe vera</span><span>Rotina diária</span><span>Atendimento pessoal</span>
+        <span>Bebidas</span><span>Beleza</span><span>Cuidados pessoais</span><span>Packs</span><span>Nutrição</span><span>Aloe vera</span><span>Rotina diária</span><span>Atendimento pessoal</span>
+        <span>Bebidas</span><span>Beleza</span><span>Cuidados pessoais</span><span>Packs</span><span>Nutrição</span><span>Aloe vera</span><span>Rotina diária</span><span>Atendimento pessoal</span>
+      </div>
     </div>
   </div>
 
@@ -1004,10 +1020,6 @@
       burger.setAttribute('aria-label','Abrir menu');
     });
   });
-
-  // faixa contínua: duplica o conteúdo para o loop
-  var trilho = document.getElementById('trilho');
-  trilho.innerHTML += trilho.innerHTML;
 
   // reveal ao rolar
   var itens = document.querySelectorAll('.reveal');
